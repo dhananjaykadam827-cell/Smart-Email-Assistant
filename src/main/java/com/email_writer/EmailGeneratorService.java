@@ -72,12 +72,28 @@ public class EmailGeneratorService {
     }
 
     private String buildPrompt(EmailRequest emailRequest) {
+
         StringBuilder prompt = new StringBuilder();
-        prompt.append("Genereate a professional reply to this email:");
-        if(emailRequest.getTone() != null && !emailRequest.getTone().isEmpty()){
-            prompt.append("Use a ").append(emailRequest.getTone()).append(" tone ");
-        }
-        prompt.append("Original Email: \n").append(emailRequest.getEmailContent());
+
+        prompt.append("Write exactly ONE email reply to the original email.\n");
+
+        prompt.append("Use a ")
+                .append(emailRequest.getTone())
+                .append(" tone.\n");
+
+        prompt.append("Strict instructions:\n");
+        prompt.append("- Generate only one complete reply.\n");
+        prompt.append("- Do not provide multiple options or alternatives.\n");
+        prompt.append("- Do not include explanations or introductions.\n");
+        prompt.append("- Do not use placeholders like [Your Name] or [Your Title].\n");
+        prompt.append("- Do not ask the user to fill in missing information.\n");
+        prompt.append("- Do not invent personal details.\n");
+        prompt.append("- Keep the reply natural, clear and concise.\n");
+        prompt.append("- Return only the email reply.\n\n");
+
+        prompt.append("Original Email:\n");
+        prompt.append(emailRequest.getEmailContent());
+
         return prompt.toString();
     }
 }
